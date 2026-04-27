@@ -1,0 +1,451 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0D0F14;
+  --surface:#161A23;
+  --card:#1E2330;
+  --border:#2A3044;
+  --accent:#F5A623;
+  --accent2:#3B82F6;
+  --green:#22C55E;
+  --red:#EF4444;
+  --text:#F0F2F8;
+  --muted:#6B7A99;
+  --font:'DM Sans',sans-serif;
+  --mono:'DM Mono',monospace;
+}
+.phone-wrap{display:flex;justify-content:center;padding:12px 0}
+.phone{width:340px;height:680px;background:var(--bg);border-radius:40px;border:2px solid var(--border);overflow:hidden;position:relative;font-family:var(--font)}
+.status-bar{height:44px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 24px 8px;flex-shrink:0}
+.status-time{font-size:13px;font-weight:600;color:var(--text)}
+.status-icons{display:flex;gap:6px;align-items:center}
+.status-icons svg{opacity:.8}
+.screen{height:calc(100% - 44px);display:flex;flex-direction:column}
+.content{flex:1;overflow-y:auto;padding:0 0 8px;scrollbar-width:none}
+.content::-webkit-scrollbar{display:none}
+
+.top-bar{padding:12px 20px 10px;display:flex;align-items:center;justify-content:space-between}
+.greeting-block{}
+.greeting-sub{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+.greeting-name{font-size:19px;font-weight:600;color:var(--text);margin-top:1px}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#F5A623,#E8821A);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#fff}
+
+.trip-banner{margin:0 16px 14px;background:var(--accent);border-radius:16px;padding:14px 16px;position:relative;overflow:hidden}
+.trip-banner::before{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.1)}
+.trip-status-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.trip-status-label{font-size:11px;font-weight:600;color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:.1em}
+.trip-route{font-size:15px;font-weight:600;color:#fff;margin-bottom:10px}
+.trip-stats{display:flex;gap:16px}
+.trip-stat-val{font-size:16px;font-weight:700;color:#fff;font-family:var(--mono)}
+.trip-stat-label{font-size:10px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em;margin-top:1px}
+.trip-end-btn{position:absolute;right:14px;bottom:14px;background:rgba(0,0,0,.25);border:none;border-radius:8px;padding:5px 12px;font-size:11px;font-weight:600;color:#fff;font-family:var(--font);cursor:pointer}
+
+.section-header{display:flex;align-items:center;justify-content:space-between;padding:0 20px;margin-bottom:10px}
+.section-title{font-size:13px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:.07em}
+.section-see-all{font-size:12px;color:var(--accent);font-weight:500}
+
+.kpi-row{display:flex;gap:10px;padding:0 16px;margin-bottom:16px}
+.kpi-card{flex:1;background:var(--card);border-radius:14px;padding:12px;border:0.5px solid var(--border)}
+.kpi-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.kpi-val{font-size:18px;font-weight:700;color:var(--text);font-family:var(--mono);line-height:1}
+.kpi-label{font-size:10px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.05em}
+.kpi-delta{font-size:10px;font-weight:600;margin-top:4px}
+.kpi-delta.up{color:var(--green)}
+.kpi-delta.warn{color:var(--accent)}
+.kpi-delta.down{color:var(--red)}
+
+.hos-card{margin:0 16px 16px;background:var(--card);border-radius:16px;padding:14px;border:0.5px solid var(--border)}
+.hos-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.hos-title{font-size:13px;font-weight:600;color:var(--text)}
+.hos-badge{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600;background:rgba(34,197,94,.15);color:var(--green)}
+.hos-bars{display:flex;flex-direction:column;gap:8px}
+.hos-row{display:flex;align-items:center;gap:8px}
+.hos-row-label{font-size:11px;color:var(--muted);width:56px;flex-shrink:0}
+.hos-bar-bg{flex:1;height:7px;background:var(--bg);border-radius:4px;overflow:hidden}
+.hos-bar-fill{height:100%;border-radius:4px;transition:width .6s ease}
+.hos-row-val{font-size:11px;font-family:var(--mono);color:var(--text);width:36px;text-align:right;flex-shrink:0}
+
+.alerts-list{padding:0 16px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.alert-item{background:var(--card);border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:10px;border:0.5px solid var(--border)}
+.alert-icon-wrap{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.alert-text{flex:1}
+.alert-title{font-size:12px;font-weight:600;color:var(--text)}
+.alert-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.alert-time{font-size:10px;color:var(--muted)}
+
+.recent-loads{padding:0 16px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.load-item{background:var(--card);border-radius:12px;padding:12px;border:0.5px solid var(--border)}
+.load-route-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.load-route{font-size:13px;font-weight:600;color:var(--text)}
+.load-rate{font-size:13px;font-weight:700;color:var(--green);font-family:var(--mono)}
+.load-details{display:flex;gap:12px}
+.load-detail{font-size:11px;color:var(--muted)}
+.load-detail span{color:var(--text);font-weight:500}
+
+.bottom-nav{height:68px;background:var(--surface);border-top:0.5px solid var(--border);display:flex;align-items:center;flex-shrink:0;padding:0 8px;padding-bottom:8px}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 0;cursor:pointer;position:relative;border:none;background:transparent}
+.nav-label{font-size:10px;font-weight:500;color:var(--muted);font-family:var(--font);transition:color .15s}
+.nav-item.active .nav-label{color:var(--accent)}
+.nav-icon-wrap{position:relative}
+.nav-badge{position:absolute;top:-3px;right:-5px;width:14px;height:14px;background:var(--red);border-radius:50%;border:2px solid var(--surface);font-size:8px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center}
+.active-indicator{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:20px;height:3px;background:var(--accent);border-radius:2px}
+
+.screen-hidden{display:none}
+
+</style>
+
+<div class="phone-wrap">
+<div class="phone">
+
+<div class="status-bar">
+  <span class="status-time">9:41</span>
+  <div class="status-icons">
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><rect x="0" y="3" width="3" height="9" rx="1" fill="white" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" fill="white" opacity=".6"/><rect x="9" y="0" width="3" height="12" rx="1" fill="white"/><rect x="13.5" y="0" width="2" height="12" rx="1" fill="white"/></svg>
+    <svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M7 2.5C5.1 2.5 3.4 3.3 2.2 4.6L1 3.4C2.6 1.7 4.7.7 7 .7s4.4 1 6 2.7L11.8 4.6C10.6 3.3 8.9 2.5 7 2.5z" fill="white"/><path d="M7 5.5c-1.1 0-2.1.5-2.8 1.2L3 5.5C4.1 4.4 5.5 3.7 7 3.7s2.9.7 3.9 1.8L9.8 6.7C9.1 6 8.1 5.5 7 5.5z" fill="white" opacity=".8"/><circle cx="7" cy="10" r="1.5" fill="white"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="white" stroke-opacity=".35"/><rect x="2" y="2" width="16" height="8" rx="2" fill="white"/><path d="M23 4v4a2 2 0 000-4z" fill="white" opacity=".4"/></svg>
+  </div>
+</div>
+
+<div class="screen" id="screen-home">
+<div class="content">
+
+  <div class="top-bar">
+    <div class="greeting-block">
+      <div class="greeting-sub">Good morning</div>
+      <div class="greeting-name">Carlos R.</div>
+    </div>
+    <div class="avatar">CR</div>
+  </div>
+
+  <div class="trip-banner">
+    <div class="trip-status-row">
+      <div class="live-dot"></div>
+      <span class="trip-status-label">Trip active</span>
+    </div>
+    <div class="trip-route">Dallas, TX → Memphis, TN</div>
+    <div class="trip-stats">
+      <div><div class="trip-stat-val">347</div><div class="trip-stat-label">Miles left</div></div>
+      <div><div class="trip-stat-val">5h 12m</div><div class="trip-stat-label">ETA</div></div>
+      <div><div class="trip-stat-val">TX · AR</div><div class="trip-stat-label">States</div></div>
+    </div>
+    <button class="trip-end-btn">End trip</button>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(245,166,35,.12)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1L10 6H15L11 9.5L12.5 15L8 11.5L3.5 15L5 9.5L1 6H6L8 1Z" fill="#F5A623"/></svg>
+      </div>
+      <div class="kpi-val">$4,820</div>
+      <div class="kpi-label">This week</div>
+      <div class="kpi-delta up">+12% vs last wk</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(59,130,246,.12)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#3B82F6" stroke-width="1.5"/><path d="M8 5v3l2 2" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="kpi-val">8.4h</div>
+      <div class="kpi-label">HOS left</div>
+      <div class="kpi-delta warn">2.6h used</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon" style="background:rgba(34,197,94,.12)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12L6 8L9 11L14 5" stroke="#22C55E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="kpi-val">2,341</div>
+      <div class="kpi-label">Miles / wk</div>
+      <div class="kpi-delta up">On target</div>
+    </div>
+  </div>
+
+  <div class="hos-card">
+    <div class="hos-header">
+      <span class="hos-title">Hours of Service</span>
+      <span class="hos-badge">Compliant</span>
+    </div>
+    <div class="hos-bars">
+      <div class="hos-row">
+        <span class="hos-row-label">Driving</span>
+        <div class="hos-bar-bg"><div class="hos-bar-fill" style="width:27%;background:#3B82F6"></div></div>
+        <span class="hos-row-val">2.6h</span>
+      </div>
+      <div class="hos-row">
+        <span class="hos-row-label">On duty</span>
+        <div class="hos-bar-bg"><div class="hos-bar-fill" style="width:35%;background:#F5A623"></div></div>
+        <span class="hos-row-val">4.9h</span>
+      </div>
+      <div class="hos-row">
+        <span class="hos-row-label">70h / 8d</span>
+        <div class="hos-bar-bg"><div class="hos-bar-fill" style="width:58%;background:#A855F7"></div></div>
+        <span class="hos-row-val">40.6h</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-title">Alerts</span>
+    <span class="section-see-all">See all</span>
+  </div>
+  <div class="alerts-list">
+    <div class="alert-item">
+      <div class="alert-icon-wrap" style="background:rgba(239,68,68,.12)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L14 13H2L8 2Z" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 7v3" stroke="#EF4444" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11.5" r=".7" fill="#EF4444"/></svg>
+      </div>
+      <div class="alert-text">
+        <div class="alert-title">IFTA filing due in 12 days</div>
+        <div class="alert-sub">Q1 2025 — 3 states pending</div>
+      </div>
+      <div class="alert-time">Now</div>
+    </div>
+    <div class="alert-item">
+      <div class="alert-icon-wrap" style="background:rgba(245,166,35,.12)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#F5A623" stroke-width="1.4"/><path d="M8 5v3" stroke="#F5A623" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11" r=".7" fill="#F5A623"/></svg>
+      </div>
+      <div class="alert-text">
+        <div class="alert-title">Rest break in 2.4 hours</div>
+        <div class="alert-sub">30-min break required by FMCSA</div>
+      </div>
+      <div class="alert-time">Trip</div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-title">Recent Loads</span>
+    <span class="section-see-all" onclick="switchTab('loads')">Find loads</span>
+  </div>
+  <div class="recent-loads">
+    <div class="load-item">
+      <div class="load-route-row">
+        <span class="load-route">Dallas → Memphis</span>
+        <span class="load-rate">$2.84/mi</span>
+      </div>
+      <div class="load-details">
+        <span class="load-detail"><span>580 mi</span></span>
+        <span class="load-detail"><span>Dry Van</span></span>
+        <span class="load-detail">DAT</span>
+      </div>
+    </div>
+    <div class="load-item">
+      <div class="load-route-row">
+        <span class="load-route">Memphis → Atlanta</span>
+        <span class="load-rate">$3.12/mi</span>
+      </div>
+      <div class="load-details">
+        <span class="load-detail"><span>395 mi</span></span>
+        <span class="load-detail"><span>Reefer</span></span>
+        <span class="load-detail">Truckstop</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+    <div class="nav-icon-wrap">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3L19 9.5V19H14V14H8V19H3V9.5Z" stroke="#F5A623" stroke-width="1.5" stroke-linejoin="round" fill="rgba(245,166,35,.15)"/></svg>
+      <div class="active-indicator"></div>
+    </div>
+    <span class="nav-label" style="color:#F5A623">Home</span>
+  </button>
+  <button class="nav-item" id="nav-gps" onclick="switchTab('gps')">
+    <div class="nav-icon-wrap">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="10" r="3" stroke="#6B7A99" stroke-width="1.5"/><path d="M11 2v2M11 16v2M2 10h2M16 10h2" stroke="#6B7A99" stroke-width="1.5" stroke-linecap="round"/><path d="M11 10l5 9" stroke="#6B7A99" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </div>
+    <span class="nav-label">GPS</span>
+  </button>
+  <button class="nav-item" id="nav-loads" onclick="switchTab('loads')">
+    <div class="nav-icon-wrap">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="8" width="13" height="8" rx="2" stroke="#6B7A99" stroke-width="1.5"/><path d="M15 11h3l2 3v2h-5V11Z" stroke="#6B7A99" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6" cy="18" r="1.5" stroke="#6B7A99" stroke-width="1.3"/><circle cx="16" cy="18" r="1.5" stroke="#6B7A99" stroke-width="1.3"/></svg>
+      <div class="nav-badge">3</div>
+    </div>
+    <span class="nav-label">Loads</span>
+  </button>
+  <button class="nav-item" id="nav-receipts" onclick="switchTab('receipts')">
+    <div class="nav-icon-wrap">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 3h12v16l-2-1.5L13 19l-2-1.5L9 19l-2-1.5L5 19V3Z" stroke="#6B7A99" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 8h6M8 11h6M8 14h4" stroke="#6B7A99" stroke-width="1.3" stroke-linecap="round"/></svg>
+    </div>
+    <span class="nav-label">Receipts</span>
+  </button>
+  <button class="nav-item" id="nav-tax" onclick="switchTab('tax')">
+    <div class="nav-icon-wrap">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="16" height="16" rx="3" stroke="#6B7A99" stroke-width="1.5"/><path d="M7 11h8M7 7.5h5M7 14.5h3" stroke="#6B7A99" stroke-width="1.3" stroke-linecap="round"/></svg>
+    </div>
+    <span class="nav-label">Tax</span>
+  </button>
+</nav>
+</div>
+
+</div>
+</div>
+
+<div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+  <button onclick="switchTab('home')" style="font-size:12px;padding:6px 14px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer">Home</button>
+  <button onclick="switchTab('gps')" style="font-size:12px;padding:6px 14px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer">GPS screen</button>
+  <button onclick="switchTab('loads')" style="font-size:12px;padding:6px 14px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer">Loads screen</button>
+  <button onclick="switchTab('receipts')" style="font-size:12px;padding:6px 14px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer">Receipts screen</button>
+  <button onclick="switchTab('tax')" style="font-size:12px;padding:6px 14px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer">Tax screen</button>
+</div>
+
+<script>
+const screens = {
+  home: `
+    <div class="top-bar"><div class="greeting-block"><div class="greeting-sub">Good morning</div><div class="greeting-name">Carlos R.</div></div><div class="avatar">CR</div></div>
+    <div class="trip-banner"><div class="trip-status-row"><div class="live-dot"></div><span class="trip-status-label">Trip active</span></div><div class="trip-route">Dallas, TX → Memphis, TN</div><div class="trip-stats"><div><div class="trip-stat-val">347</div><div class="trip-stat-label">Miles left</div></div><div><div class="trip-stat-val">5h 12m</div><div class="trip-stat-label">ETA</div></div><div><div class="trip-stat-val">TX · AR</div><div class="trip-stat-label">States</div></div></div><button class="trip-end-btn">End trip</button></div>
+    <div class="kpi-row"><div class="kpi-card"><div class="kpi-icon" style="background:rgba(245,166,35,.12)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1L10 6H15L11 9.5L12.5 15L8 11.5L3.5 15L5 9.5L1 6H6L8 1Z" fill="#F5A623"/></svg></div><div class="kpi-val">$4,820</div><div class="kpi-label">This week</div><div class="kpi-delta up">+12% vs last wk</div></div><div class="kpi-card"><div class="kpi-icon" style="background:rgba(59,130,246,.12)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#3B82F6" stroke-width="1.5"/><path d="M8 5v3l2 2" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="kpi-val">8.4h</div><div class="kpi-label">HOS left</div><div class="kpi-delta warn">2.6h used</div></div><div class="kpi-card"><div class="kpi-icon" style="background:rgba(34,197,94,.12)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12L6 8L9 11L14 5" stroke="#22C55E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="kpi-val">2,341</div><div class="kpi-label">Miles / wk</div><div class="kpi-delta up">On target</div></div></div>
+    <div class="hos-card"><div class="hos-header"><span class="hos-title">Hours of Service</span><span class="hos-badge">Compliant</span></div><div class="hos-bars"><div class="hos-row"><span class="hos-row-label">Driving</span><div class="hos-bar-bg"><div class="hos-bar-fill" style="width:27%;background:#3B82F6"></div></div><span class="hos-row-val">2.6h</span></div><div class="hos-row"><span class="hos-row-label">On duty</span><div class="hos-bar-bg"><div class="hos-bar-fill" style="width:35%;background:#F5A623"></div></div><span class="hos-row-val">4.9h</span></div><div class="hos-row"><span class="hos-row-label">70h / 8d</span><div class="hos-bar-bg"><div class="hos-bar-fill" style="width:58%;background:#A855F7"></div></div><span class="hos-row-val">40.6h</span></div></div></div>
+    <div class="section-header"><span class="section-title">Alerts</span><span class="section-see-all">See all</span></div>
+    <div class="alerts-list"><div class="alert-item"><div class="alert-icon-wrap" style="background:rgba(239,68,68,.12)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L14 13H2L8 2Z" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 7v3" stroke="#EF4444" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11.5" r=".7" fill="#EF4444"/></svg></div><div class="alert-text"><div class="alert-title">IFTA filing due in 12 days</div><div class="alert-sub">Q1 2025 — 3 states pending</div></div><div class="alert-time">Now</div></div><div class="alert-item"><div class="alert-icon-wrap" style="background:rgba(245,166,35,.12)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#F5A623" stroke-width="1.4"/><path d="M8 5v3" stroke="#F5A623" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="11" r=".7" fill="#F5A623"/></svg></div><div class="alert-text"><div class="alert-title">Rest break in 2.4 hours</div><div class="alert-sub">30-min break required by FMCSA</div></div><div class="alert-time">Trip</div></div></div>
+    <div class="section-header"><span class="section-title">Recent Loads</span><span class="section-see-all" onclick="switchTab('loads')">Find loads</span></div>
+    <div class="recent-loads"><div class="load-item"><div class="load-route-row"><span class="load-route">Dallas → Memphis</span><span class="load-rate">$2.84/mi</span></div><div class="load-details"><span class="load-detail"><span>580 mi</span></span><span class="load-detail"><span>Dry Van</span></span><span class="load-detail">DAT</span></div></div><div class="load-item"><div class="load-route-row"><span class="load-route">Memphis → Atlanta</span><span class="load-rate">$3.12/mi</span></div><div class="load-details"><span class="load-detail"><span>395 mi</span></span><span class="load-detail"><span>Reefer</span></span><span class="load-detail">Truckstop</span></div></div></div>`,
+
+  gps: `
+    <div class="top-bar"><div class="greeting-block"><div class="greeting-sub">Live tracking</div><div class="greeting-name">GPS & Mileage</div></div><div class="avatar" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8)"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="8" r="3" stroke="white" stroke-width="1.5"/><path d="M9 1v2M9 13v2M1 8h2M13 8h2" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+    <div style="margin:0 16px 14px;background:#1a2035;border-radius:16px;height:160px;position:relative;overflow:hidden;border:0.5px solid var(--border)">
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(59,130,246,.08) 29px,rgba(59,130,246,.08) 30px),repeating-linear-gradient(90deg,transparent,transparent 29px,rgba(59,130,246,.08) 29px,rgba(59,130,246,.08) 30px)"></div>
+      <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 308 160" fill="none">
+        <path d="M20 130 Q60 110 100 100 Q140 90 170 70 Q200 50 240 40 Q270 32 290 30" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" fill="none" opacity=".6" stroke-dasharray="4 3"/>
+        <path d="M20 130 Q60 110 100 100 Q140 90 170 70 Q200 50 240 40" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <circle cx="240" cy="40" r="6" fill="#F5A623"/>
+        <circle cx="240" cy="40" r="10" fill="#F5A623" opacity=".25"/>
+      </svg>
+      <div style="position:absolute;bottom:12px;left:16px;background:rgba(0,0,0,.5);border-radius:8px;padding:5px 10px">
+        <div style="font-size:10px;color:rgba(255,255,255,.6);font-family:var(--mono)">34.5421° N, 96.8142° W</div>
+      </div>
+      <div style="position:absolute;top:12px;right:12px;background:rgba(245,166,35,.9);border-radius:8px;padding:4px 8px;display:flex;align-items:center;gap:4px">
+        <div style="width:5px;height:5px;border-radius:50%;background:white;animation:pulse 1.4s infinite"></div>
+        <span style="font-size:10px;font-weight:600;color:white">LIVE</span>
+      </div>
+    </div>
+    <div class="kpi-row" style="margin-bottom:14px">
+      <div class="kpi-card"><div class="kpi-val" style="font-size:16px">TX</div><div class="kpi-label">Current state</div><div class="kpi-delta up">234 mi here</div></div>
+      <div class="kpi-card"><div class="kpi-val" style="font-size:16px">62 mph</div><div class="kpi-label">Speed</div><div class="kpi-delta" style="color:var(--muted)">Limit 70</div></div>
+      <div class="kpi-card"><div class="kpi-val" style="font-size:16px">847</div><div class="kpi-label">Trip miles</div><div class="kpi-delta up">Today</div></div>
+    </div>
+    <div class="section-header"><span class="section-title">IFTA mileage this quarter</span></div>
+    <div style="padding:0 16px;display:flex;flex-direction:column;gap:7px;margin-bottom:14px">
+      ${[['Texas','TX',1240,'#F5A623'],['Oklahoma','OK',680,'#3B82F6'],['Arkansas','AR',390,'#22C55E'],['Tennessee','TN',210,'#A855F7']].map(([name,code,miles,color])=>`
+      <div style="background:var(--card);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;border:0.5px solid var(--border)">
+        <div style="width:32px;height:32px;border-radius:8px;background:${color}22;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:${color};flex-shrink:0">${code}</div>
+        <div style="flex:1">
+          <div style="font-size:12px;font-weight:500;color:var(--text)">${name}</div>
+          <div style="height:4px;background:var(--bg);border-radius:2px;margin-top:5px;overflow:hidden"><div style="height:100%;width:${Math.round(miles/1240*100)}%;background:${color};border-radius:2px"></div></div>
+        </div>
+        <div style="font-size:12px;font-family:var(--mono);color:var(--text);font-weight:500">${miles.toLocaleString()} mi</div>
+      </div>`).join('')}
+    </div>`,
+
+  loads: `
+    <div class="top-bar"><div class="greeting-block"><div class="greeting-sub">Load board</div><div class="greeting-name">Find loads</div></div><div style="background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--muted)">Filter</div></div>
+    <div style="padding:0 16px 12px;display:flex;gap:8px">
+      ${['All','DAT','Truckstop','123LB'].map((t,i)=>`<div onclick="this.parentElement.querySelectorAll('div').forEach(d=>d.style.background='var(--card)');this.style.background='var(--accent)';this.style.color='#000'" style="padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;background:${i===0?'var(--accent)':'var(--card)'};color:${i===0?'#000':'var(--muted)'};border:0.5px solid var(--border);cursor:pointer">${t}</div>`).join('')}
+    </div>
+    <div style="padding:0 16px;display:flex;flex-direction:column;gap:10px">
+      ${[
+        {route:'Memphis, TN → Atlanta, GA',rate:'$3.12',miles:395,type:'Reefer',src:'DAT',score:94,pickup:'Today 3pm'},
+        {route:'Memphis, TN → Nashville, TN',rate:'$2.68',miles:212,type:'Dry Van',src:'Truckstop',score:81,pickup:'Today 5pm'},
+        {route:'Memphis, TN → Louisville, KY',rate:'$2.91',miles:388,type:'Flatbed',src:'123LB',score:88,pickup:'Tomorrow 8am'},
+      ].map(l=>`
+      <div style="background:var(--card);border-radius:14px;padding:13px;border:0.5px solid var(--border)">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px">
+          <div style="font-size:13px;font-weight:600;color:var(--text);max-width:200px;line-height:1.3">${l.route}</div>
+          <div style="text-align:right"><div style="font-size:16px;font-weight:700;color:var(--green);font-family:var(--mono)">${l.rate}<span style="font-size:10px;color:var(--muted)">/mi</span></div></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:10px">
+          <span style="font-size:11px;color:var(--muted)">${l.miles} mi</span>
+          <span style="font-size:11px;background:rgba(59,130,246,.12);color:#60A5FA;padding:1px 7px;border-radius:10px;font-weight:500">${l.type}</span>
+          <span style="font-size:11px;color:var(--muted)">${l.src}</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:11px;color:var(--muted)">Pickup: ${l.pickup}</span>
+          <div style="display:flex;align-items:center;gap:5px">
+            <div style="width:36px;height:4px;background:var(--bg);border-radius:2px;overflow:hidden"><div style="height:100%;width:${l.score}%;background:${l.score>90?'var(--green)':l.score>80?'var(--accent)':'var(--red)'};border-radius:2px"></div></div>
+            <span style="font-size:11px;font-weight:600;color:${l.score>90?'var(--green)':l.score>80?'var(--accent)':'var(--red)'}">${l.score}</span>
+          </div>
+        </div>
+      </div>`).join('')}
+    </div>`,
+
+  receipts: `
+    <div class="top-bar"><div class="greeting-block"><div class="greeting-sub">Document vault</div><div class="greeting-name">Receipts</div></div><div style="width:36px;height:36px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 4v10M4 9h10" stroke="black" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-val" style="font-size:16px">$8,240</div><div class="kpi-label">Total Q1</div></div>
+      <div class="kpi-card"><div class="kpi-val" style="font-size:16px">47</div><div class="kpi-label">Receipts</div></div>
+      <div class="kpi-card"><div class="kpi-val" style="font-size:16px">$3,120</div><div class="kpi-label">Fuel only</div></div>
+    </div>
+    <div class="section-header"><span class="section-title">Recent receipts</span><span class="section-see-all">Export all</span></div>
+    <div style="padding:0 16px;display:flex;flex-direction:column;gap:8px">
+      ${[
+        {name:'Pilot Flying J – Texarkana',cat:'Fuel',amt:'$187.40',date:'Apr 26',state:'TX',color:'#F5A623'},
+        {name:'Love\'s Travel Stop – Fort Smith',cat:'Fuel',amt:'$203.10',date:'Apr 25',state:'AR',color:'#F5A623'},
+        {name:'Peterbilt Service Center',cat:'Repair',amt:'$420.00',date:'Apr 23',state:'TX',color:'#EF4444'},
+        {name:'Scale ticket – I-40 WB',cat:'Scale',amt:'$14.00',date:'Apr 22',state:'AR',color:'#3B82F6'},
+      ].map(r=>`
+      <div style="background:var(--card);border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:10px;border:0.5px solid var(--border)">
+        <div style="width:36px;height:36px;border-radius:10px;background:${r.color}18;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 2h8v12l-1.5-1L9 14.5 7.5 13 6 14.5 4.5 13 3 14V2h1Z" stroke="${r.color}" stroke-width="1.3" stroke-linejoin="round"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3" stroke="${r.color}" stroke-width="1.1" stroke-linecap="round"/></svg>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.name}</div>
+          <div style="display:flex;gap:6px;margin-top:2px">
+            <span style="font-size:10px;color:var(--muted)">${r.date}</span>
+            <span style="font-size:10px;background:${r.color}18;color:${r.color};padding:1px 6px;border-radius:8px;font-weight:500">${r.cat}</span>
+            <span style="font-size:10px;color:var(--muted)">${r.state}</span>
+          </div>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);font-family:var(--mono)">${r.amt}</div>
+      </div>`).join('')}
+    </div>`,
+
+  tax: `
+    <div class="top-bar"><div class="greeting-block"><div class="greeting-sub">Tax center</div><div class="greeting-name">2025 Taxes</div></div><div style="background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--muted)">Q1 2025</div></div>
+    <div style="margin:0 16px 14px;background:var(--card);border-radius:16px;padding:14px;border:0.5px solid var(--border)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+        <div><div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:500">IFTA due</div><div style="font-size:24px;font-weight:700;color:var(--red);font-family:var(--mono);margin-top:2px">$1,247.80</div></div>
+        <div style="background:rgba(239,68,68,.12);border-radius:8px;padding:6px 10px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--red)">12</div><div style="font-size:10px;color:var(--red)">days left</div></div>
+      </div>
+      <button style="width:100%;padding:10px;background:var(--accent);border:none;border-radius:10px;font-size:13px;font-weight:600;color:black;font-family:var(--font);cursor:pointer">Generate IFTA form PDF</button>
+    </div>
+    <div class="section-header"><span class="section-title">State breakdown</span></div>
+    <div style="padding:0 16px;display:flex;flex-direction:column;gap:7px;margin-bottom:14px">
+      ${[['Texas','TX','$412.30','#F5A623',1240],['Oklahoma','OK','$298.10','#3B82F6',680],['Arkansas','AR','$336.40','#22C55E',390],['Tennessee','TN','$201.00','#A855F7',210]].map(([name,code,tax,color,miles])=>`
+      <div style="background:var(--card);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;border:0.5px solid var(--border)">
+        <div style="width:32px;height:32px;border-radius:8px;background:${color}22;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:${color};flex-shrink:0">${code}</div>
+        <div style="flex:1"><div style="font-size:12px;font-weight:500;color:var(--text)">${name}</div><div style="font-size:10px;color:var(--muted);margin-top:1px">${miles.toLocaleString()} miles</div></div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);font-family:var(--mono)">${tax}</div>
+      </div>`).join('')}
+    </div>
+    <div class="section-header"><span class="section-title">Deductions tracker</span></div>
+    <div style="padding:0 16px;display:flex;flex-direction:column;gap:7px">
+      ${[['Fuel expenses','$8,240','#22C55E'],['Truck maintenance','$1,840','#3B82F6'],['Per diem (84 days)','$5,040','#A855F7'],['Phone / ELD','$240','#F5A623']].map(([name,amt,color])=>`
+      <div style="background:var(--card);border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border:0.5px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:8px;height:8px;border-radius:50%;background:${color}"></div><span style="font-size:12px;color:var(--text)">${name}</span></div>
+        <span style="font-size:12px;font-family:var(--mono);font-weight:500;color:var(--green)">${amt}</span>
+      </div>`).join('')}
+    </div>`
+};
+
+function switchTab(tab) {
+  ['home','gps','loads','receipts','tax'].forEach(t => {
+    const btn = document.getElementById('nav-'+t);
+    if(!btn) return;
+    btn.classList.toggle('active', t===tab);
+    const lbl = btn.querySelector('.nav-label');
+    const ind = btn.querySelector('.active-indicator');
+    const ico = btn.querySelector('svg');
+    lbl.style.color = t===tab ? '#F5A623' : '';
+    if(ind) ind.style.display = t===tab ? 'block' : 'none';
+  });
+  const content = document.querySelector('.content') || document.querySelector('#screen-home .content');
+  if(content) content.innerHTML = screens[tab] || screens.home;
+}
+
+document.querySelectorAll('.active-indicator').forEach((el,i)=>{
+  if(i>0) el.style.display='none';
+});
+</script>
